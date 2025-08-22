@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direito Penal - Conceitos Fundamentais</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            width: 100%;
+            max-width: 1000px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            height: 220px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+        }
+        
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .card-front {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .card-front h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .card-front p {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .card-back {
+            background: linear-gradient(145deg, #2c3e50, #1a2530);
+            color: white;
+            transform: rotateY(180deg);
+            overflow-y: auto;
+            text-align: left;
+        }
+        
+        .card-back h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #fdbb2d;
+        }
+        
+        .card-back p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        
+        .card-back .comment {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-left: 4px solid #fdbb2d;
+            margin-top: 10px;
+            font-style: italic;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .card-number {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .instructions {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            font-size: 1.1rem;
+            max-width: 800px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .card {
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                height: 270px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Conceitos Fundamentais do Direito Penal</h1>
+        <p>Cards interativos com explicações e comentários didáticos para estudantes de direito. Clique em cada card para ver detalhes e observações sobre os conceitos.</p>
+    </div>
+    
+    <div class="container">
+        <!-- Card 1 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">1</div>
+                    <h3>Estado Absolutista</h3>
+                    <p>Qual a relação com o Direito Penal?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Estado Absolutista</h4>
+                    <p>Período histórico onde o monarca detinha poder absoluto, inclusive para definir crimes e aplicar penas de forma discricionária, sem limitações legais.</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Neste modelo, o Direito Penal servia como instrumento de opressão e manutenção do poder, sem garantias aos cidadãos.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 2 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">2</div>
+                    <h3>Iluminismo</h3>
+                    <p>Qual sua influência no Direito Penal?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Iluminismo</h4>
+                    <p>Movimento filosófico que trouxe a crítica ao poder punitivo absoluto, defendendo a limitação estatal através de leis claras e a proporcionalidade das penas.</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Beccaria, em "Dos Delitos e das Penas" (1764), foi fundamental para reformas penais baseadas na razão e humanidade.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">3</div>
+                    <h3>Princípio da Legalidade</h3>
+                    <p>O que estabelece este princípio?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Princípio da Legalidade</h4>
+                    <p>Nullum crimen, nulla poena sine lege praevia (não há crime nem pena sem lei anterior). Base do Estado Democrático de Direito (Art. 1º, CP; Art. 5º, XXXIX, CF).</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Este princípio impede a criação de crimes por analogia ou costumes, garantindo segurança jurídica aos cidadãos.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 4 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">4</div>
+                    <h3>Princípio da Intervenção Mínima</h3>
+                    <p>Qual sua função?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Intervenção Mínima</h4>
+                    <p>O Direito Penal só deve intervir quando estritamente necessário (ultima ratio), para proteger os bens jurídicos mais importantes.</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Evita-se a "superinflação penal" - criação excessiva de tipos penais para condutas que poderiam ser tratadas por outros ramos do direito.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 5 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">5</div>
+                    <h3>Fragmentariedade</h3>
+                    <p>O que significa no Direito Penal?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Fragmentariedade</h4>
+                    <p>O Direito Penal não protege todos os bens jurídicos, mas apenas os mais relevantes, e não pune todas as condutas lesivas, apenas as mais graves.</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Imagine o Direito Penal como uma "rede com grandes malhas" - só captura os peixes grandes, deixando passar os pequenos.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 6 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">6</div>
+                    <h3>Irretroatividade da Lei Penal</h3>
+                    <p>Qual o conceito fundamental?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Irretroatividade</h4>
+                    <p>A lei penal não pode atingir fatos anteriores à sua vigência, exceto quando for mais benéfica ao réu (Art. 5º, XL, CF).</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Este princípio garante que ninguém será punido por algo que não era crime quando praticado - segurança jurídica em ação.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 7 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">7</div>
+                    <h3>Entrada em Vigor da Lei Penal</h3>
+                    <p>Como ocorre?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Entrada em Vigor</h4>
+                    <p>Ocorre após o período de vacatio legis (geralmente 45 dias após publicação), quando a lei começa a produzir efeitos.</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Esse período permite que sociedade e operadores do direito se preparem para as novas regras.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 8 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">8</div>
+                    <h3>Cessação da Vigência</h3>
+                    <p>Como uma lei penal deixa de valer?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Cessação da Vigência</h4>
+                    <p>Pode ocorrer por revogação (expressa ou tácita), declaração de inconstitucionalidade ou término de sua validade (leis temporárias).</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> A revogação de lei penal não alcança fatos anteriores, mas pode beneficiar réus em andamento processual.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 9 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">9</div>
+                    <h3>Tempo do Crime (Tempus Regit Actum)</h3>
+                    <p>Qual o momento relevante?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Tempus Regit Actum</h4>
+                    <p>Considera-se praticado o crime no momento da ação ou omissão, ainda que outro seja o momento do resultado (teoria da atividade - Art. 4º, CP).</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Para crimes permanentes e continuados, aplicam-se regras especiais sobre o tempo de prática delitiva.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 10 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">10</div>
+                    <h3>Lei Mais Benéfica</h3>
+                    <p>Quando se aplica?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Lei Mais Benéfica</h4>
+                    <p>Aplica-se retroativamente a lei penal que beneficia o réu, mesmo que posterior ao fato (retroatividade benéfica - Art. 2º, § 1º, CP).</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Se durante o processo for editada lei que descriminaliza a conduta, o processo deve ser extinto imediatamente.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 11 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">11</div>
+                    <h3>Lei Temporária e Excepcional</h3>
+                    <p>Quais suas características?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Lei Temporária e Excepcional</h4>
+                    <p>Vigora por prazo determinado ou enquanto persistirem condições excepcionais. Após sua revogação, não se aplica aos fatos posteriores.</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Mesmo revogada, aplica-se aos fatos praticados durante sua vigência (Art. 3º, CP) - exceção à irretroatividade.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 12 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">12</div>
+                    <h3>Princípio da Adequação Social</h3>
+                    <p>Em que consiste?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Adequação Social</h4>
+                    <p>Condutas socialmente aceitas ou adequadas não são tipificadas como crime, ainda que formalmente se enquadrem em algum tipo penal.</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Exemplo clássico: a jogada de futebol que causa lesão não é considerada crime, pois é socialmente adequada ao contexto esportivo.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 13 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">13</div>
+                    <h3>Relevância do Bem Jurídico</h3>
+                    <p>Qual sua importância?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Relevância do Bem Jurídico</h4>
+                    <p>O Direito Penal só deve proteger bens jurídicos relevantes para a coexistência social (vida, patrimônio, honra, etc.).</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Bens jurídicos insignificantes ou de valor mínimo não justificam a intervenção penal - conexão com o princípio da insignificância.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 14 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">14</div>
+                    <h3>Princípio da Insignificância</h3>
+                    <p>Quais seus requisitos?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Insignificância (Bagatela)</h4>
+                    <p>Requisitos: mínima ofensividade da conduta, nenhuma periculosidade social da ação, reduzido grau de reprovabilidade e inexpressividade da lesão jurídica.</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Não se confunde com ausência de tipicidade - o fato é formalmente típico, mas materialmente insignificante para o Direito Penal.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 15 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">15</div>
+                    <h3>Mínima Ofensividade</h3>
+                    <p>O que caracteriza?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Mínima Ofensividade</h4>
+                    <p>A conduta não representa ameaça significativa ao bem jurídico protegido, sendo de ínfima gravidade.</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Exemplo: Furtar uma caneta esferográfica de valor insignificante não justifica a movimentação do aparato penal estatal.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 16 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">16</div>
+                    <h3>Ausência de Periculosidade</h3>
+                    <p>Qual seu significado?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Ausência de Periculosidade</h4>
+                    <p>A ação não demonstra capacidade de causar dano significativo ou potencialidade lesiva relevante.</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Diferente da periculosidade na medida de segurança, aqui refere-se à irrelevância da ação para o mundo jurídico-penal.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 17 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">17</div>
+                    <h3>Reduzido Grau de Reprovabilidade</h3>
+                    <p>O que significa?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Reduzida Reprovabilidade</h4>
+                    <p>A conduta não desperta a necessária censura penal, seja pela pequena lesão causada, seja pelas circunstâncias do fato.</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> A reprovabilidade social mínima não justifica a resposta penal, que deve ser reservada para condutas efetivamente censuráveis.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 18 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">18</div>
+                    <h3>Inexpressividade da Lesão</h3>
+                    <p>Como se caracteriza?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Inexpressividade da Lesão</h4>
+                    <p>O dano causado ao bem jurídico é tão pequeno que não justifica a intervenção do Direito Penal.</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> STF: "A tipicidade penal exige ofensividade, não bastando que a conduta se amolde ao tipo legal" (HC 84.412/RS).
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 19 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">19</div>
+                    <h3>Princípio da Ofensividade</h3>
+                    <p>Quais seus elementos?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Ofensividade (Lesividade)</h4>
+                    <p>Exige efetiva lesão ou perigo concreto de lesão a bem jurídico penalmente protegido de terceiro (não pune meras condutas ou estados perigosos).</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Impede a criminalização de condutas que apenas ofendem moralidade, decoro ou que causem dano apenas ao próprio agente.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Card 20 -->
+        <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-number">20</div>
+                    <h3>Princípio da Proporcionalidade</h3>
+                    <p>Quais seus aspectos?</p>
+                </div>
+                <div class="card-back">
+                    <h4>Proporcionalidade</h4>
+                    <p>Compreende adequação (meio adequado ao fim), necessidade (intervenção mínima necessária) e proporcionalidade em sentido estrito (relação custo-benefício).</p>
+                    <div class="comment">
+                        <strong>Observação:</strong> Funciona como parâmetro para controle de leis penais excessivas ou desarrazoadas perante a Constituição.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="instructions">
+        <p>💡 Clique em qualquer card para virar e ver a explicação completa com observações didáticas. Clique novamente para voltar à pergunta.</p>
+    </div>
+
+    <script>
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+        }
+    </script>
+</body>
+</html>
